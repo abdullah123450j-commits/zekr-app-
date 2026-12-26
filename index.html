@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ذِكر</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+<div id="homePage" class="page show">
+<div class="hero"><img class="bg" src="./banner.jpg"><h1>السلام عليكم</h1>
+<p class="date"><span id="greg"></span><br><span id="hijri"></span></p>
+<p class="loc">📍 <span id="cityName">القاهرة، مصر</span></p></div>
+<div class="next"><div><small>🕌 الصلاة القادمة</small><h2 id="nextName">...</h2>
+<p class="left">متبقي على الصلاة <b id="countdown">--:--:--</b></p></div>
+<div class="ring" id="ring"><b id="ringTime">--:--</b><small>ساعة : دقيقة</small></div></div>
+<div class="adhanRow"><div class="adhan">🔊 موعد الأذان <b id="adhanTime">--:--</b></div>
+<button id="adhanBtn" onclick="toggleAdhan()">🔇 تفعيل صوت الأذان</button></div>
+<div class="times" id="times"><div>جاري التحميل...</div></div>
+<div class="sec"><h3>الأقسام</h3></div>
+<div class="grid">
+<div class="box morning" onclick="openAzkar('morning')"><b>أذكار الصباح</b><small>حصن المسلم اليومي</small></div>
+<div class="box evening" onclick="openAzkar('evening')"><b>أذكار المساء</b><small>حصن المسلم اليومي</small></div>
+<img class="bannerImg" src="./tasbeeh.jpg" onclick="go('tasbeehPage')">
+</div>
+<div class="ayaBanner"><img src="./ayat.jpg" onclick="openAya()"></div>
+</div>
+
+<div id="azkarPage" class="page"><div class="inner">
+<div class="pageHead"><button class="back" onclick="go('homePage')">›</button><h2 id="azkarTitle">الأذكار</h2></div>
+<div class="tabs">
+<button id="tab-morning" onclick="openAzkar('morning')">🌅 الصباح</button>
+<button id="tab-evening" onclick="openAzkar('evening')">🌙 المساء</button>
+<button id="tab-prayer" onclick="openAzkar('prayer')">🕌 بعد الصلاة</button></div>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="progressText"></p><div id="azkarList"></div>
+</div></div>
+
+<div id="tasbeehPage" class="page"><div class="inner">
+<div class="pageHead"><button class="back" onclick="go('homePage')">›</button><h2>السبحة 📿</h2></div>
+<div class="chips" id="zekrChips"></div>
+<div class="tasbeehCircle" id="tasbeehCircle" onclick="tapTasbeeh()">
+<h3 id="tasbeehName">سبحان الله</h3><b id="tasbeehCount">0</b><small id="tasbeehTarget">من 33</small></div>
+<p id="tasbeehMsg"></p>
+<div class="chips">
+<button id="target-33" onclick="setTarget(33)">هدف 33</button>
+<button id="target-100" onclick="setTarget(100)">هدف 100</button>
+<button id="target-0" onclick="setTarget(0)">من غير هدف</button></div>
+<div class="tasbeehBtns"><button onclick="resetTasbeeh()">تصفير العدد</button></div>
+</div></div>
+
+<div id="prayerPage" class="page"><div class="inner">
+<div class="pageHead"><button class="back" onclick="go('homePage')">›</button><h2>مواقيت الصلاة</h2></div>
+<div class="prayerHead"><small>الصلاة القادمة</small><h3 id="prayerNextName">...</h3>
+<p>متبقي <b id="prayerCountdown">--:--:--</b><br><span id="prayerDate"></span><br>📍 <span id="prayerCity">القاهرة، مصر</span></p></div>
+<div class="prayerList" id="prayerList"><div>جاري تحميل المواقيت...</div></div>
+</div></div>
+
+<div id="settingsPage" class="page"><div class="inner">
+<div class="pageHead"><button class="back" onclick="go('homePage')">›</button><h2>الإعدادات</h2></div>
+<div class="setting"><b>📍 المدينة</b><p>اختار مدينتك أو خليها تلقائي على مكانك.</p>
+<select id="citySelect">
+<option value="auto">تلقائي على مكاني</option>
+<option value="30.0444|31.2357|القاهرة، مصر">القاهرة</option>
+<option value="30.0131|31.2089|الجيزة، مصر">الجيزة</option>
+<option value="31.2001|29.9187|الإسكندرية، مصر">الإسكندرية</option>
+<option value="31.0379|31.3815|المنصورة، مصر">المنصورة</option>
+<option value="30.7865|31.0004|طنطا، مصر">طنطا</option>
+<option value="30.5965|32.2715|الإسماعيلية، مصر">الإسماعيلية</option>
+<option value="31.2653|32.3019|بورسعيد، مصر">بورسعيد</option>
+<option value="29.9668|32.5498|السويس، مصر">السويس</option>
+<option value="26.8206|30.8025|أسيوط، مصر">أسيوط</option>
+<option value="25.6872|32.6396|الأقصر، مصر">الأقصر</option>
+<option value="24.0889|32.8998|أسوان، مصر">أسوان</option>
+<option value="21.3891|39.8579|مكة المكرمة">مكة المكرمة</option>
+<option value="24.5247|39.5692|المدينة المنورة">المدينة المنورة</option>
+<option value="24.7136|46.6753|الرياض">الرياض</option>
+</select></div>
+<div class="setting"><b>🕌 طريقة حساب المواقيت</b><p>في مصر خليها على الهيئة المصرية.</p>
+<select id="methodSelect">
+<option value="5">الهيئة المصرية العامة للمساحة</option>
+<option value="4">أم القرى، مكة المكرمة</option>
+<option value="3">رابطة العالم الإسلامي</option>
+<option value="2">أمريكا الشمالية</option>
+</select></div>
+<div class="setting"><b>🔊 صوت الأذان</b><p>شغّله عشان الأذان يشتغل والبرنامج مفتوح.</p>
+<button id="adhanBtn2" onclick="toggleAdhan()">تفعيل صوت الأذان</button>
+<button class="light" onclick="testAdhan()">تجربة صوت الأذان</button></div>
+<div class="setting"><b>ℹ️ عن البرنامج</b><p>ذِكر، صدقة جارية إن شاء الله. لا تنسونا من دعائكم.</p></div>
+</div></div>
+</div>
+
+<div class="overlay" id="ayaBox" onclick="if(event.target==this)closeAya()">
+<div class="modal"><img src="./ayat.jpg"><h3>آية الكرسي</h3>
+<p>﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾</p>
+<button onclick="closeAya()">إغلاق</button></div></div>
+
+<audio id="adhanAudio" src="./adhan.mp3" preload="auto"></audio>
+<nav>
+<div id="nav-homePage" class="active" onclick="go('homePage')"><span>⌂</span>الرئيسية</div>
+<div id="nav-azkarPage" onclick="openAzkar('morning')"><span>📖</span>الأذكار</div>
+<div class="center" onclick="go('tasbeehPage')"><span>📿</span></div>
+<div id="nav-prayerPage" onclick="go('prayerPage')"><span>🕐</span>مواقيت الصلاة</div>
+<div id="nav-settingsPage" onclick="go('settingsPage')"><span>⚙️</span>الإعدادات</div>
+</nav>
+<script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f7f5ee;color:#1d2b22}
+.wrap{max-width:600px;margin:auto;padding-bottom:100px}
+.page{display:none}.page.show{display:block}
+.hero{position:relative;overflow:hidden;color:#fff;padding:26px 20px;min-height:240px;border-radius:0 0 26px 26px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#0a2e1a99 15%,transparent 60%);z-index:1}
+.hero h1,.hero .date,.hero .loc{position:relative;z-index:2;text-shadow:0 2px 8px #000}
+.hero h1{font-size:34px}.hero .date{color:#e6f0e8;font-size:14px;line-height:1.8;margin-top:6px}
+.hero .loc{color:#e7cf8f;font-size:14px;margin-top:2px}
+.next{background-image:linear-gradient(#0d3b21b3,#0d3b21b3),url('./prayer.jpg');background-size:cover;background-position:center;color:#fff;border-radius:22px;padding:20px;margin:16px;display:flex;align-items:center;justify-content:space-between}
+.next small{color:#e7cf8f}.next h2{font-size:38px;margin:2px 0}.next .left{color:#d9e8dc;font-size:14px}
+.ring{width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,#0d3b21 78%,transparent 79%),conic-gradient(#d9b45b var(--p,50%),#ffffff33 0);text-align:center;flex-shrink:0}
+.ring b{font-size:21px}.ring small{font-size:11px;color:#d9e8dc}
+.adhanRow{display:flex;justify-content:center;gap:10px;margin:-26px 16px 0;position:relative}
+.adhan{background:#fff;border-radius:22px;box-shadow:0 4px 14px #0002;padding:9px 18px;font-size:14px}
+#adhanBtn{border:0;border-radius:22px;box-shadow:0 4px 14px #0002;padding:9px 16px;font-size:14px;font-weight:bold;background:#fff;color:#888}
+#adhanBtn.on{background:#14532d;color:#fff}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:14px 16px 0;background:#fff;border-radius:18px;padding:12px 6px;text-align:center}
+.times div{font-size:12px;color:#777;padding:8px 0;border-radius:12px}
+.times span{font-size:18px;display:block}.times b{display:block;font-size:13px;color:#1d2b22;margin-top:4px}
+.times .now{background:#14532d;color:#fff}.times .now b{color:#fff}
+.sec{margin:24px 16px 12px}.sec h3{font-size:21px;color:#14532d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px}
+.box{border-radius:20px;padding:16px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center}
+.box b{font-size:20px;text-shadow:0 2px 8px #000}.box small{text-shadow:0 2px 8px #000;margin-top:3px}
+.morning{background-image:linear-gradient(180deg,transparent 35%,#000a),url('./morning.jpg')}
+.evening{background-image:linear-gradient(180deg,transparent 35%,#000a),url('./evening.jpg')}
+.bannerImg{grid-column:1/-1;width:100%;border-radius:20px}
+.ayaBanner{margin:16px}.ayaBanner img{width:100%;border-radius:20px;display:block}
+.inner{padding:16px}
+.pageHead{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.back{width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 10px #0002;font-size:20px;color:#14532d}
+.pageHead h2{color:#14532d;font-size:27px}
+.tabs{display:flex;gap:10px;margin-bottom:16px}
+.tabs button{flex:1;padding:12px 4px;border-radius:22px;border:1px solid #cfe0d2;background:#fff;font-size:15px;font-weight:bold;color:#666}
+.tabs button.on{background:#14532d;color:#fff}
+.progress{background:#e9e2cf;border-radius:14px;height:14px;overflow:hidden;margin-bottom:8px}
+.progress div{background:linear-gradient(90deg,#d9b45b,#14532d);height:100%;width:0;transition:.3s}
+#progressText{text-align:center;color:#8a6d2f;font-size:14px;margin-bottom:16px}
+.zekr{background:#fff;border-radius:18px;padding:20px;margin-bottom:14px}
+.zekr p{font-size:19px;line-height:1.95}
+.zekr .count{margin-top:14px;background:#14532d;color:#fff;border-radius:22px;text-align:center;padding:11px;font-weight:bold;font-size:17px}
+.zekr.done{opacity:.5}.zekr.done .count{background:#8a6d2f}
+.prayerHead{background-image:linear-gradient(#0d3b21b3,#0d3b21b3),url('./prayer.jpg');background-size:cover;background-position:center;color:#fff;border-radius:22px;padding:22px;text-align:center;margin-bottom:16px}
+.prayerHead small{color:#e7cf8f}.prayerHead h3{font-size:34px;margin:4px 0}
+.prayerHead p{color:#d9e8dc;font-size:14px;line-height:1.8}
+.prayerList{background:#fff;border-radius:18px;padding:6px 18px}
+.prayerList div{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid #edf2ec;font-size:18px}
+.prayerList div:last-child{border:0}
+.prayerList .now{background:#14532d;color:#fff;border-radius:14px;padding:16px 14px;margin:6px -10px}
+.prayerList small{display:block;font-size:12px;color:#e7cf8f;margin-top:3px}
+.setting{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+.setting b{display:block;font-size:17px;color:#14532d;margin-bottom:6px}
+.setting p{color:#888;font-size:13px;margin-bottom:12px}
+.setting select{width:100%;padding:13px;border:1px solid #cfe0d2;border-radius:12px;font-size:16px;background:#fff}
+.setting button{width:100%;padding:13px;border:0;border-radius:22px;background:#14532d;color:#fff;font-size:16px;font-weight:bold}
+.setting button.light{background:#f0ead8;color:#14532d;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:20px}
+.chips button{padding:10px 16px;border-radius:22px;border:1px solid #cfe0d2;background:#fff;font-size:15px;font-weight:bold;color:#666}
+.chips button.on{background:#14532d;color:#fff}
+.tasbeehCircle{width:270px;height:270px;border-radius:50%;margin:6px auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;user-select:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(closest-side,#fffaf0 80%,transparent 81%),conic-gradient(#d9b45b var(--p,0%),#e9e2cf 0);box-shadow:0 12px 30px #14532d26}
+.tasbeehCircle:active{transform:scale(.98)}
+.tasbeehCircle h3{color:#14532d;font-size:27px;padding:0 30px}
+.tasbeehCircle b{font-size:64px;color:#8a6d2f}
+.tasbeehCircle small{color:#999}
+.tasbeehBtns{max-width:360px;margin:auto}
+.tasbeehBtns button{width:100%;padding:14px;border:0;border-radius:24px;font-size:16px;font-weight:bold;background:#f0ead8;color:#14532d}
+#tasbeehMsg{text-align:center;color:#8a6d2f;min-height:24px;margin-bottom:12px}
+.overlay{position:fixed;inset:0;background:#000a;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.overlay.show{display:flex}
+.modal{background:#fffaf0;border:1px solid #e7cf8f;border-radius:22px;padding:24px;max-width:520px;width:100%;max-height:85vh;overflow:auto;text-align:center}
+.modal img{width:100%;border-radius:16px;margin-bottom:16px}
+.modal h3{color:#14532d;font-size:26px;margin-bottom:14px}
+.modal p{font-size:20px;line-height:2.1;color:#5b4a1f}
+.modal button{margin-top:20px;width:100%;padding:14px;border:0;border-radius:25px;background:#14532d;color:#fff;font-size:17px;font-weight:bold}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:600px;background:#fff;display:flex;justify-content:space-around;align-items:flex-end;padding:10px 4px;text-align:center;font-size:12px;border-top:1px solid #e8e2d2;z-index:20}
+nav div{flex:1;color:#888}nav .active{color:#14532d;font-weight:bold}
+nav span{display:block;font-size:22px}
+nav .center span{width:54px;height:54px;line-height:54px;margin:-30px auto 2px;background:#14532d;color:#e7cf8f;border-radius:50%;font-size:26px;border:4px solid #f7f5ee}
