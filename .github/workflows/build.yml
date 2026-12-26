@@ -18,7 +18,7 @@ jobs:
       - name: Setup Capacitor
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/local-notifications
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6
           mkdir -p www
           cp index.html app.js style.css notifications.js adhan.mp3 *.jpg www/
           sed -i 's|</body>|<script src="./notifications.js"></script></body>|' www/index.html
