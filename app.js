@@ -138,7 +138,7 @@ $('prayerDate').innerText=$('greg').innerText+' | '+$('hijri').innerText;
 
 let savedCity=localStorage.getItem('city');
 if(savedCity&&savedCity.includes('|'))$('citySelect').value=savedCity;
-$('methodSelect').value=localStorage.getItem('method')||'5';
+$('methodSelect').value=localStorage.getItem('method')||'4';
 function setCityLabel(n){$('cityName').innerText=n;$('prayerCity').innerText=n}
 function saveSettings(){
  localStorage.setItem('city',$('citySelect').value);
@@ -207,12 +207,23 @@ function loadPrayer(lat,lon){
  .then(r=>r.json()).then(d=>showTimes(d.data.timings))
  .catch(()=>{$('times').innerHTML='<div>مش قادر أجيب المواقيت</div>'});
 }
-function startPrayer(){
+async function startPrayer(){
  let v=$('citySelect').value;
  if(v!='auto'){
   let p=v.split('|');setCityLabel(p[2]);loadPrayer(p[0],p[1]);
- }else if(navigator.geolocation){
-  setCityLabel('مكانك الحالي');
+  return;
+ }
+ setCityLabel('مكانك الحالي');
+ try{
+  let G=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Geolocation;
+  if(G){
+   await G.requestPermissions();
+   let p=await G.getCurrentPosition({enableHighAccuracy:true,timeout:15000});
+   loadPrayer(p.coords.latitude,p.coords.longitude);
+   return;
+  }
+ }catch(e){}
+ if(navigator.geolocation){
   navigator.geolocation.getCurrentPosition(
    p=>loadPrayer(p.coords.latitude,p.coords.longitude),
    ()=>{setCityLabel('القاهرة، مصر');loadPrayer(30.0444,31.2357)});
